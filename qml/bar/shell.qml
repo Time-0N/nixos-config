@@ -7,7 +7,6 @@ import QtQuick
 
 // Each bar section lives in its own folder — see the README in each.
 import "connectivity"
-import "media"
 import "power"
 import "session"
 import "settings"
@@ -252,14 +251,6 @@ ShellRoot {
     // deliberately differ from the MediaWidget properties they feed:
     // `media: media` would resolve to the widget's own property and bind to
     // undefined.
-    Media {
-        id: mediaState
-
-        // The fixed accent, not the live one: a cover with nothing saturated
-        // in it should fall back to the media widget's own resting colour,
-        // not to whatever the desktop happens to be showing.
-        fallbackAccent: baseTheme.accent
-    }
 
     Net {
         id: netState
@@ -309,21 +300,6 @@ ShellRoot {
         id: resourceState
     }
 
-    Cava {
-        id: cavaSource
-
-        // Nothing to visualise while playback is stopped, and cava polls its
-        // source for as long as it is up.
-        active: mediaState.player?.isPlaying ?? false
-
-        // The player's own pipewire stream, and nothing else. When the
-        // player cannot be matched to a stream this is empty, and Cava
-        // answers that by not running — see the note on its `source`. It used
-        // to fall back to the default sink's monitor, which is what put a
-        // Discord call on the spectrum while a track was playing.
-        source: mediaState.streamName
-    }
-
     Variants {
         model: Quickshell.screens
 
@@ -361,7 +337,7 @@ ShellRoot {
             exclusiveZone: barTheme.barHeight + barTheme.barMargin
             color: "transparent"
 
-            // ── Left: audio, media ─────────────────────────────────────
+            // ── Left: audio ─────────────────────────────────────
             Row {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
@@ -404,25 +380,6 @@ ShellRoot {
                             mutedGlyph: ""  // fa-microphone-slash
                             roundLeft: false
                         }
-                    }
-                }
-
-                // Its own pane, so it leaves cleanly with the player instead
-                // of leaving a hole in a shared one. Bound to the player and
-                // not to the widget's visibility — see the note on Island.
-                Island {
-                    visible: mediaState.player !== null
-
-                    // The one widget on the bar held out of the wallpaper
-                    // palette — see the Theme block at the top of this file.
-                    MediaWidget {
-                        theme: baseTheme
-                        media: mediaState
-                        cava: cavaSource
-                        // The live alt accent, so an open player and the nix
-                        // logo agree. Everything else about this widget stays
-                        // on the fixed palette.
-                        openAccent: barTheme.accentAlt
                     }
                 }
 
