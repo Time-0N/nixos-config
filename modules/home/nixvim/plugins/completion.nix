@@ -7,6 +7,11 @@
       fromVscode = [ { } ];
     };
 
+    blink-cmp = {
+      enable = true;
+      settings.keymap.preset = "default";
+    };
+
     friendly-snippets.enable = true;
 
     cmp = {
@@ -19,10 +24,22 @@
           end
         '';
         sources = [
-          { name = "nvim_lsp"; priority = 1000; }
-          { name = "luasnip"; priority = 750; }
-          { name = "path"; priority = 500; }
-          { name = "buffer"; priority = 250; }
+          {
+            name = "nvim_lsp";
+            priority = 1000;
+          }
+          {
+            name = "luasnip";
+            priority = 750;
+          }
+          {
+            name = "path";
+            priority = 500;
+          }
+          {
+            name = "buffer";
+            priority = 250;
+          }
         ];
         mapping = {
           "<C-n>" = "cmp.mapping.select_next_item()";

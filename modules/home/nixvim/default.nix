@@ -11,6 +11,8 @@
     ./plugins/ui.nix
     ./plugins/editor.nix
     ./plugins/autosave.nix
+    ./plugins/direnv.nix
+    ./lang/rust.nix
   ];
 
   programs.nixvim = {

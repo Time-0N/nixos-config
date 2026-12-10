@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   programs.nixvim.plugins = {
@@ -8,6 +8,14 @@
         highlight.enable = true;
         indent.enable = true;
       };
+      grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
+        rust
+        toml
+        nix
+        java
+        lua
+        markdown
+      ];
     };
 
     treesitter-textobjects = {

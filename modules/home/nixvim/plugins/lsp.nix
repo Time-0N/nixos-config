@@ -3,16 +3,13 @@
 {
   programs.nixvim.plugins.lsp = {
     enable = true;
+    inlayHints = true;
 
     servers = {
+      nixd.enable = true;
       nil_ls = {
         enable = true;
         settings.formatting.command = [ "nixfmt" ];
-      };
-      rust_analyzer = {
-        enable = true;
-        installRustc = false;
-        installCargo = false;
       };
       pyright.enable = true;
       hls = {

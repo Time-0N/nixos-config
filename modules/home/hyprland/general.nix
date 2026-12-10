@@ -38,6 +38,9 @@
 
     misc = {
       disable_hyprland_logo = true;
+
+      mouse_move_enables_dpms = true;
+      always_follow_on_dnd = true;
     };
   };
 }
