@@ -1,6 +1,18 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  # Nautilus' own extensions plus the Python loader, in one directory
+  nautilus-extensions = pkgs.symlinkJoin {
+    name = "nautilus-extensions";
+    paths = [
+      pkgs.nautilus
+      pkgs.nautilus-python
+    ];
+  };
+in
 {
+  environment.sessionVariables.NAUTILUS_4_EXTENSION_DIR = "${nautilus-extensions}/lib/nautilus/extensions-4";
+
   services.gvfs.enable = true;
   services.tumbler.enable = true;
   services.udisks2.enable = true;
